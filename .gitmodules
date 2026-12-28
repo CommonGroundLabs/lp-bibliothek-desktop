@@ -1,0 +1,3 @@
+[submodule "lp-bibliothek"]
+	path = lp-bibliothek
+	url = https://github.com/CommonGroundLabs/lp-bibliothek.git

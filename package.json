@@ -1,0 +1,69 @@
+{
+  "name": "lp-bibliothek-desktop",
+  "productName": "LP Bibliothek",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LP · Bibliothek als eigenständiges Desktop-Programm (Electron) mit gebündelter Python-Laufzeit",
+  "main": "src/main.js",
+  "author": "CommonGroundLabs",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "prepare:build": "python dev/prepare_build.py",
+    "dist": "npm run prepare:build && electron-builder --win",
+    "dist:dir": "npm run prepare:build && electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "de.commongroundlabs.lpbibliothek",
+    "productName": "LP Bibliothek",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/seed",
+        "to": "lp-bibliothek"
+      },
+      {
+        "from": "build/python",
+        "to": "python"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LP Bibliothek",
+      "artifactName": "LP-Bibliothek-Setup-${version}.exe"
+    }
+  }
+}

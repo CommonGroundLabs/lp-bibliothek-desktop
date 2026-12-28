@@ -1,0 +1,19 @@
+# Abhaengigkeiten
+node_modules/
+
+# Build-Ausgaben und erzeugte Laufzeit
+dist/
+build/python/
+build/seed/
+build/icon.ico
+assets/icon.png
+
+# Stand / Logs
+.version
+*.log
+.DS_Store
+Thumbs.db
+
+# Python-Cache
+__pycache__/
+*.pyc
