@@ -4,6 +4,8 @@ node_modules/
 # Build-Ausgaben und erzeugte Laufzeit
 dist/
 build/python/
+build/python-amd64/
+build/python-arm64/
 build/seed/
 build/icon.ico
 assets/icon.png

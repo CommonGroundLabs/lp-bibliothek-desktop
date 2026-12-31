@@ -100,10 +100,14 @@ function probeVersion(exe, prefix) {
   return res.status === 0 ? (res.stdout || '').trim() : '';
 }
 
+function pythonArch() {
+  return process.arch === 'arm64' ? 'arm64' : 'amd64';
+}
+
 function bundledPythonPath() {
   return app.isPackaged
     ? path.join(process.resourcesPath, 'python', 'python.exe')
-    : path.join(__dirname, '..', 'build', 'python', 'python.exe');
+    : path.join(__dirname, '..', 'build', `python-${pythonArch()}`, 'python.exe');
 }
 
 /** Gebündelte Laufzeit bevorzugen, sonst System-Python (dann muss Pillow installiert sein). */

@@ -9,9 +9,12 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "prepare:build": "python dev/prepare_build.py",
-    "dist": "npm run prepare:build && electron-builder --win",
-    "dist:dir": "npm run prepare:build && electron-builder --win --dir"
+    "prepare:build": "python dev/prepare_build.py --arch amd64",
+    "prepare:build:arm64": "python dev/prepare_build.py --arch arm64",
+    "dist": "npm run prepare:build && electron-builder --win nsis dir --x64",
+    "dist:arm64": "npm run prepare:build:arm64 && electron-builder --win nsis --arm64 -c.nsis.artifactName=LP-Bibliothek-Setup-${version}-arm64.exe",
+    "dist:dir": "npm run prepare:build && electron-builder --win dir --x64",
+    "dist:all": "npm run dist && npm run dist:arm64"
   },
   "devDependencies": {
     "electron": "^40.0.0",
@@ -40,21 +43,7 @@
       }
     ],
     "win": {
-      "icon": "build/icon.ico",
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "dir",
-          "arch": [
-            "x64"
-          ]
-        }
-      ]
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": false,

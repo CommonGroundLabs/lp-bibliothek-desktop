@@ -10,9 +10,17 @@ Nutzers muss nichts installiert werden.
 
 ## Installieren
 
-Fertige Installationsdatei: [Releases](https://github.com/CommonGroundLabs/lp-bibliothek-desktop/releases/latest)
-→ `LP-Bibliothek-Setup-<Version>.exe` (Installation pro Benutzer, Desktop- und Startmenü-Verknüpfung).
-Alternativ der portable Ordner `dist/win-unpacked/` → `LP Bibliothek.exe`.
+Fertige Installationsdateien: [Releases](https://github.com/CommonGroundLabs/lp-bibliothek-desktop/releases/latest)
+
+| Datei | Ziel |
+|---|---|
+| `LP-Bibliothek-Setup-<Version>.exe` | Windows x64 |
+| `LP-Bibliothek-Setup-<Version>-arm64.exe` | Windows on ARM (ARM64, nativ – z. B. Snapdragon-Notebooks) |
+
+Installation pro Benutzer mit Desktop- und Startmenü-Verknüpfung. Auf Windows-ARM-Geräten läuft
+auch die x64-Datei (über die x64-Emulation von Windows), die ARM64-Version ist dort aber schneller
+und native. Alternativ der portable Ordner `dist/win-unpacked/` (x64) bzw.
+`dist/win-arm64-unpacked/` (ARM64) → `LP Bibliothek.exe`.
 
 Windows zeigt beim ersten Start einen SmartScreen-Hinweis (das Programm ist nicht signiert):
 „Weitere Informationen“ → „Trotzdem ausführen“.
@@ -76,12 +84,22 @@ git clone --recursive https://github.com/CommonGroundLabs/lp-bibliothek-desktop.
 cd lp-bibliothek-desktop
 npm install
 npm start            # Entwicklungsmodus (nutzt lp-bibliothek/ als Bibliotheksordner)
-npm run dist         # baut Installer + dist/win-unpacked
+npm run dist         # baut x64-Installer + dist/win-unpacked
+npm run dist:arm64   # baut ARM64-Installer + dist/win-arm64-unpacked
+npm run dist:all     # beides nacheinander
 ```
 
-`npm run dist` ruft `dev/prepare_build.py` auf: Icon erzeugen, Startbestand aus dem Submodul
-zusammenstellen (`build/seed`), Python-Embeddable-Distribution + Pillow-Rad laden
-(`build/python`); danach packt electron-builder beides als `extraResources` neben die App.
+`npm run dist` / `npm run dist:arm64` rufen jeweils `dev/prepare_build.py --arch amd64|arm64` auf:
+Icon erzeugen, Startbestand aus dem Submodul zusammenstellen (`build/seed`), passende
+Python-Embeddable-Distribution + Pillow-Rad laden (`build/python-amd64` bzw. `build/python-arm64`),
+die gewählte Laufzeit nach `build/python` (Staging) kopieren; danach packt electron-builder
+Startbestand und Laufzeit als `extraResources` neben die App. Beide Architekturen werden nacheinander
+gebaut, weil electron-builder den festen Pfad `build/python` einpackt.
+
+Der Selbsttest der Laufzeit (`import PIL, ssl …`) läuft nur, wenn die Zielarchitektur der Bauarchitektur
+entspricht; ein ARM64-Build auf einem x64-Rechner wird gepackt, aber nicht ausgeführt (Datei- und
+PE-Architektur lassen sich danach prüfen: `LP Bibliothek.exe`, `resources/python/python.exe` und
+die Pillow-`.pyd` müssen ARM64 sein).
 
 Umgebungsvariablen für Entwicklung/Tests:
 
@@ -121,7 +139,7 @@ lp-bibliothek-desktop/
 │  ├─ make_icon.py       # build/icon.ico aus assets/icon-source.png
 │  └─ menu-selftest.js   # Automatik-Test der Menüeinträge
 ├─ assets/icon-source.png
-├─ build/                # erzeugt: seed/, python/, icon.ico (gitignoriert)
+├─ build/                # erzeugt: seed/, python-amd64/, python-arm64/, python/ (Staging), icon.ico (gitignoriert)
 ├─ VERSION               # Version 2.0 – gleich wie Seite und Android-App
 └─ lp-bibliothek/        # Submodul: Seite + Python-Skripte
 ```
@@ -135,8 +153,9 @@ Sync-Prozess als Waise weiterläuft.
 
 ## Grenzen
 
-- Windows x64; nicht signiert. Der Installer legt das Programm pro Benutzer ab
-  (`%LOCALAPPDATA%\Programs\LP Bibliothek`), die Daten liegen in `%APPDATA%\LP Bibliothek`.
+- Windows x64 und Windows ARM64 (zwei Installer, siehe oben); nicht signiert. Der Installer legt das
+  Programm pro Benutzer ab (`%LOCALAPPDATA%\Programs\LP Bibliothek`), die Daten liegen in
+  `%APPDATA%\LP Bibliothek`. Andere Plattformen (macOS, Linux) werden nicht gebaut.
 - „Update prüfen und installieren“ aktualisiert Seite und Python-Skripte (wie `update.py`), nicht
   die Electron-Hülle selbst – dafür die neue Version des Installers laden.
 - Vorschauen, Trivia und Lücken laufen am Rechner (wie bisher); die Android-App holt sie per
