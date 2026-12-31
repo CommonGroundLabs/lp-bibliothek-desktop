@@ -140,7 +140,7 @@ lp-bibliothek-desktop/
 │  └─ menu-selftest.js   # Automatik-Test der Menüeinträge
 ├─ assets/icon-source.png
 ├─ build/                # erzeugt: seed/, python-amd64/, python-arm64/, python/ (Staging), icon.ico (gitignoriert)
-├─ VERSION               # Version 2.0 – gleich wie Seite und Android-App
+├─ VERSION               # Version 2.0.1 – gleich wie Seite und Android-App
 └─ lp-bibliothek/        # Submodul: Seite + Python-Skripte
 ```
 

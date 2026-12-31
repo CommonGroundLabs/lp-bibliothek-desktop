@@ -1,7 +1,7 @@
 {
   "name": "lp-bibliothek-desktop",
   "productName": "LP Bibliothek",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "LP · Bibliothek als eigenständiges Desktop-Programm (Electron) mit gebündelter Python-Laufzeit",
   "main": "src/main.js",
